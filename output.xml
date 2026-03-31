@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.11.4 on win32)" generated="2026-03-31T15:18:48.949425" rpa="false" schemaversion="5">
+<suite id="s1" name="Assignment1" source="E:\Software Test Automation\Assignment1.robot">
+<test id="s1-t1" name="Test Case 1: Remove The Address File" line="14">
+<kw name="Create File" owner="OperatingSystem">
+<msg time="2026-03-31T15:18:50.076945" level="INFO" html="true">Created file '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;'.</msg>
+<arg>${ADDRESS_FILE}</arg>
+<arg>This is the first line to be logged</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.074980" elapsed="0.001965"/>
+</kw>
+<kw name="Remove Existing Address File">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-03-31T15:18:50.078950" level="INFO" html="true">File '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;' exists.</msg>
+<arg>${filename}</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.077979" elapsed="0.000971"/>
+</kw>
+<msg time="2026-03-31T15:18:50.078950" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>File Should Exist</arg>
+<arg>${filename}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.077979" elapsed="0.000971"/>
+</kw>
+<if>
+<branch type="IF" condition="${status}">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-03-31T15:18:50.079949" level="INFO" html="true">Getting file '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;'.</msg>
+<msg time="2026-03-31T15:18:50.081946" level="INFO">${content} = This is the first line to be logged</msg>
+<var>${content}</var>
+<arg>${filename}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.079949" elapsed="0.001997"/>
+</kw>
+<kw name="Split To Lines" owner="String">
+<msg time="2026-03-31T15:18:50.081946" level="INFO">1 line returned.</msg>
+<msg time="2026-03-31T15:18:50.081946" level="INFO">${lines} = ['This is the first line to be logged']</msg>
+<var>${lines}</var>
+<arg>${content}</arg>
+<doc>Splits the given string to lines.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.081946" elapsed="0.000000"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2026-03-31T15:18:50.082967" level="INFO">${first_line} = This is the first line to be logged</msg>
+<var>${first_line}</var>
+<arg>${lines}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.082967" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-03-31T15:18:50.082967" level="INFO">Removing file for person: This is the first line to be logged</msg>
+<arg>Removing file for person: ${first_line}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.082967" elapsed="0.000000"/>
+</kw>
+<kw name="Remove File" owner="OperatingSystem">
+<msg time="2026-03-31T15:18:50.084011" level="INFO" html="true">Removed file '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;'.</msg>
+<arg>${filename}</arg>
+<doc>Removes a file with the given path.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.082967" elapsed="0.001044"/>
+</kw>
+<status status="PASS" start="2026-03-31T15:18:50.078950" elapsed="0.005061"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log" owner="BuiltIn">
+<arg>File '${filename}' does not exist, nothing to remove.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-31T15:18:50.084011" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-31T15:18:50.084011" elapsed="0.000970"/>
+</branch>
+<status status="PASS" start="2026-03-31T15:18:50.078950" elapsed="0.006031"/>
+</if>
+<arg>${ADDRESS_FILE}</arg>
+<doc>Implements the "Remove Existing Address File" keyword.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.076945" elapsed="0.008036"/>
+</kw>
+<kw name="File Should Not Exist" owner="OperatingSystem">
+<msg time="2026-03-31T15:18:50.084981" level="INFO" html="true">File '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;' does not exist.</msg>
+<arg>${ADDRESS_FILE}</arg>
+<doc>Fails if the given path points to an existing file.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.084981" elapsed="0.000000"/>
+</kw>
+<kw name="Remove Existing Address File">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-03-31T15:18:50.087008" level="FAIL">File 'E:\Software Test Automation\address.txt' does not exist.</msg>
+<arg>${filename}</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="FAIL" start="2026-03-31T15:18:50.086010" elapsed="0.000998">File 'E:\Software Test Automation\address.txt' does not exist.</status>
+</kw>
+<msg time="2026-03-31T15:18:50.087008" level="INFO">${status} = False</msg>
+<var>${status}</var>
+<arg>File Should Exist</arg>
+<arg>${filename}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.086010" elapsed="0.000998"/>
+</kw>
+<if>
+<branch type="IF" condition="${status}">
+<kw name="Get File" owner="OperatingSystem">
+<var>${content}</var>
+<arg>${filename}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="NOT RUN" start="2026-03-31T15:18:50.087008" elapsed="0.001001"/>
+</kw>
+<kw name="Split To Lines" owner="String">
+<var>${lines}</var>
+<arg>${content}</arg>
+<doc>Splits the given string to lines.</doc>
+<status status="NOT RUN" start="2026-03-31T15:18:50.088009" elapsed="0.000000"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<var>${first_line}</var>
+<arg>${lines}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="NOT RUN" start="2026-03-31T15:18:50.088009" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Removing file for person: ${first_line}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-31T15:18:50.088009" elapsed="0.000000"/>
+</kw>
+<kw name="Remove File" owner="OperatingSystem">
+<arg>${filename}</arg>
+<doc>Removes a file with the given path.</doc>
+<status status="NOT RUN" start="2026-03-31T15:18:50.088009" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-31T15:18:50.087008" elapsed="0.001001"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-03-31T15:18:50.089009" level="INFO">File 'address.txt' does not exist, nothing to remove.</msg>
+<arg>File '${filename}' does not exist, nothing to remove.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.088009" elapsed="0.001000"/>
+</kw>
+<status status="PASS" start="2026-03-31T15:18:50.088009" elapsed="0.001000"/>
+</branch>
+<status status="PASS" start="2026-03-31T15:18:50.087008" elapsed="0.002001"/>
+</if>
+<arg>${ADDRESS_FILE}</arg>
+<doc>Implements the "Remove Existing Address File" keyword.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.086010" elapsed="0.002999"/>
+</kw>
+<doc>Removes an existing address file.
+First, it creates a dummy file to ensure the
+'Remove' keyword has something to remove.</doc>
+<tag>Test-1</tag>
+<status status="PASS" start="2026-03-31T15:18:50.072979" elapsed="0.016030"/>
+</test>
+<test id="s1-t2" name="Test Case 2: Create A New Address File" line="25">
+<kw name="Get Random Names">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-03-31T15:18:50.091153" level="INFO">${names_list} = []</msg>
+<var>${names_list}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.091153" elapsed="0.000999"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Name" owner="FakerLibrary">
+<msg time="2026-03-31T15:18:50.092152" level="INFO">${random_name} = Päivi Kärkkäinen</msg>
+<var>${random_name}</var>
+<doc>:example: 'John Doe'</doc>
+<status status="PASS" start="2026-03-31T15:18:50.092152" elapsed="0.000000"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names_list}</arg>
+<arg>${random_name}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.093149" elapsed="0.000000"/>
+</kw>
+<var name="${i}">0</var>
+<status status="PASS" start="2026-03-31T15:18:50.092152" elapsed="0.000997"/>
+</iter>
+<iter>
+<kw name="Name" owner="FakerLibrary">
+<msg time="2026-03-31T15:18:50.094119" level="INFO">${random_name} = Ida Kettunen</msg>
+<var>${random_name}</var>
+<doc>:example: 'John Doe'</doc>
+<status status="PASS" start="2026-03-31T15:18:50.093149" elapsed="0.000970"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names_list}</arg>
+<arg>${random_name}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.094119" elapsed="0.000000"/>
+</kw>
+<var name="${i}">1</var>
+<status status="PASS" start="2026-03-31T15:18:50.093149" elapsed="0.000970"/>
+</iter>
+<iter>
+<kw name="Name" owner="FakerLibrary">
+<msg time="2026-03-31T15:18:50.095154" level="INFO">${random_name} = Olavi Nurmi</msg>
+<var>${random_name}</var>
+<doc>:example: 'John Doe'</doc>
+<status status="PASS" start="2026-03-31T15:18:50.094119" elapsed="0.001035"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names_list}</arg>
+<arg>${random_name}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.095154" elapsed="0.000000"/>
+</kw>
+<var name="${i}">2</var>
+<status status="PASS" start="2026-03-31T15:18:50.094119" elapsed="0.001035"/>
+</iter>
+<iter>
+<kw name="Name" owner="FakerLibrary">
+<msg time="2026-03-31T15:18:50.096153" level="INFO">${random_name} = Juhani Kokko-Salminen</msg>
+<var>${random_name}</var>
+<doc>:example: 'John Doe'</doc>
+<status status="PASS" start="2026-03-31T15:18:50.095154" elapsed="0.000999"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names_list}</arg>
+<arg>${random_name}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.096153" elapsed="0.000000"/>
+</kw>
+<var name="${i}">3</var>
+<status status="PASS" start="2026-03-31T15:18:50.095154" elapsed="0.000999"/>
+</iter>
+<iter>
+<kw name="Name" owner="FakerLibrary">
+<msg time="2026-03-31T15:18:50.097153" level="INFO">${random_name} = Otto Jaakkola</msg>
+<var>${random_name}</var>
+<doc>:example: 'John Doe'</doc>
+<status status="PASS" start="2026-03-31T15:18:50.096153" elapsed="0.001000"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names_list}</arg>
+<arg>${random_name}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.097153" elapsed="0.000000"/>
+</kw>
+<var name="${i}">4</var>
+<status status="PASS" start="2026-03-31T15:18:50.096153" elapsed="0.001000"/>
+</iter>
+<var>${i}</var>
+<value>${count}</value>
+<status status="PASS" start="2026-03-31T15:18:50.092152" elapsed="0.005001"/>
+</for>
+<return>
+<value>${names_list}</value>
+<status status="PASS" start="2026-03-31T15:18:50.097153" elapsed="0.000000"/>
+</return>
+<msg time="2026-03-31T15:18:50.097153" level="INFO">${name_options} = ['Päivi Kärkkäinen', 'Ida Kettunen', 'Olavi Nurmi', 'Juhani Kokko-Salminen', 'Otto Jaakkola']</msg>
+<var>${name_options}</var>
+<arg>5</arg>
+<doc>Implements the "Get Random Names" keyword.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.091153" elapsed="0.006000"/>
+</kw>
+<kw name="Get Selection From User" owner="Dialogs">
+<msg time="2026-03-31T15:18:57.668165" level="INFO">${chosen_name} = Juhani Kokko-Salminen</msg>
+<var>${chosen_name}</var>
+<arg>Choose a name</arg>
+<arg>@{name_options}</arg>
+<doc>Pauses execution and asks user to select a value.</doc>
+<status status="PASS" start="2026-03-31T15:18:50.097153" elapsed="7.571012"/>
+</kw>
+<kw name="Street Address" owner="FakerLibrary">
+<msg time="2026-03-31T15:18:57.670168" level="INFO">${street} = Immolantie 75</msg>
+<var>${street}</var>
+<doc>:example: '791 Crist Parks'</doc>
+<status status="PASS" start="2026-03-31T15:18:57.669160" elapsed="0.001008"/>
+</kw>
+<kw name="Postcode" owner="FakerLibrary">
+<msg time="2026-03-31T15:18:57.672164" level="INFO">${postcode} = 19841</msg>
+<var>${postcode}</var>
+<doc>:example: 86039-9874</doc>
+<status status="PASS" start="2026-03-31T15:18:57.671176" elapsed="0.000988"/>
+</kw>
+<kw name="City" owner="FakerLibrary">
+<msg time="2026-03-31T15:18:57.674162" level="INFO">${city} = Uurainen</msg>
+<var>${city}</var>
+<doc>:example: 'Sashabury'</doc>
+<status status="PASS" start="2026-03-31T15:18:57.673162" elapsed="0.001000"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2026-03-31T15:18:57.676162" level="INFO">${city_line} = 19841 Uurainen</msg>
+<var>${city_line}</var>
+<arg>${postcode}</arg>
+<arg>${city}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2026-03-31T15:18:57.675171" elapsed="0.000991"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2026-03-31T15:18:57.678169" level="INFO">${file_content} = Juhani Kokko-Salminen
+Immolantie 75
+19841 Uurainen</msg>
+<var>${file_content}</var>
+<arg>SEPARATOR=\n</arg>
+<arg>${chosen_name}</arg>
+<arg>${street}</arg>
+<arg>${city_line}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2026-03-31T15:18:57.677160" elapsed="0.002014"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<msg time="2026-03-31T15:18:57.683179" level="INFO" html="true">Created file '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;'.</msg>
+<arg>${ADDRESS_FILE}</arg>
+<arg>${file_content}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="PASS" start="2026-03-31T15:18:57.680176" elapsed="0.003003"/>
+</kw>
+<doc>Creates a new address file based on user input.</doc>
+<tag>Test-2</tag>
+<status status="PASS" start="2026-03-31T15:18:50.090109" elapsed="7.595057"/>
+</test>
+<test id="s1-t3" name="Test Case 3: Check Address File Content" line="52">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-03-31T15:18:57.690181" level="INFO" html="true">Getting file '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;'.</msg>
+<msg time="2026-03-31T15:18:57.721366" level="INFO">${content} = Juhani Kokko-Salminen
+Immolantie 75
+19841 Uurainen</msg>
+<var>${content}</var>
+<arg>${ADDRESS_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-03-31T15:18:57.690181" elapsed="0.032178"/>
+</kw>
+<kw name="Get Line Count" owner="String">
+<msg time="2026-03-31T15:18:57.723356" level="INFO">3 lines.</msg>
+<msg time="2026-03-31T15:18:57.724368" level="INFO">${line_count} = 3</msg>
+<var>${line_count}</var>
+<arg>${content}</arg>
+<doc>Returns and logs the number of lines in the given string.</doc>
+<status status="PASS" start="2026-03-31T15:18:57.723356" elapsed="0.001012"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-03-31T15:18:57.725361" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${line_count}</arg>
+<arg>3</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-31T15:18:57.725361" elapsed="0.000997"/>
+</kw>
+<doc>Checks that the address file contains three lines.
+This test relies on "Test Case 2" to run first.</doc>
+<tag>Test-3</tag>
+<status status="PASS" start="2026-03-31T15:18:57.687161" elapsed="0.040201"/>
+</test>
+<status status="PASS" start="2026-03-31T15:18:48.952396" elapsed="8.778962"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">Test-1</stat>
+<stat pass="1" fail="0" skip="0">Test-2</stat>
+<stat pass="1" fail="0" skip="0">Test-3</stat>
+</tag>
+<suite>
+<stat name="Assignment1" id="s1" pass="3" fail="0" skip="0">Assignment1</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.12.2 on win32)" generated="2026-03-31T14:48:18.595899" rpa="false" schemaversion="5">
+<suite id="s1" name="Assignment1" source="E:\Software Test Automation\Assignment1.robot">
+<test id="s1-t1" name="Test Case 1: Remove The Address File" line="14">
+<kw name="Create File" owner="OperatingSystem">
+<msg time="2026-03-31T14:48:18.667435" level="INFO" html="true">Created file '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;'.</msg>
+<arg>${ADDRESS_FILE}</arg>
+<arg>This is the first line to be logged</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.666436" elapsed="0.000999"/>
+</kw>
+<kw name="Remove Existing Address File">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-03-31T14:48:18.668435" level="INFO" html="true">File '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;' exists.</msg>
+<arg>${filename}</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.668435" elapsed="0.001001"/>
+</kw>
+<msg time="2026-03-31T14:48:18.669436" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>File Should Exist</arg>
+<arg>${filename}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.668435" elapsed="0.001001"/>
+</kw>
+<if>
+<branch type="IF" condition="${status}">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-03-31T14:48:18.670437" level="INFO" html="true">Getting file '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;'.</msg>
+<msg time="2026-03-31T14:48:18.671436" level="INFO">${content} = This is the first line to be logged</msg>
+<var>${content}</var>
+<arg>${filename}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.669436" elapsed="0.002000"/>
+</kw>
+<kw name="Split To Lines" owner="String">
+<msg time="2026-03-31T14:48:18.672435" level="INFO">1 line returned.</msg>
+<msg time="2026-03-31T14:48:18.672435" level="INFO">${lines} = ['This is the first line to be logged']</msg>
+<var>${lines}</var>
+<arg>${content}</arg>
+<doc>Splits the given string to lines.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.672435" elapsed="0.000000"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2026-03-31T14:48:18.673433" level="INFO">${first_line} = This is the first line to be logged</msg>
+<var>${first_line}</var>
+<arg>${lines}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.672435" elapsed="0.000998"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-03-31T14:48:18.673433" level="INFO">Removing file for person: This is the first line to be logged</msg>
+<arg>Removing file for person: ${first_line}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.673433" elapsed="0.000000"/>
+</kw>
+<kw name="Remove File" owner="OperatingSystem">
+<msg time="2026-03-31T14:48:18.674434" level="INFO" html="true">Removed file '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;'.</msg>
+<arg>${filename}</arg>
+<doc>Removes a file with the given path.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.673433" elapsed="0.001001"/>
+</kw>
+<status status="PASS" start="2026-03-31T14:48:18.669436" elapsed="0.004998"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log" owner="BuiltIn">
+<arg>File '${filename}' does not exist, nothing to remove.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.674434" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-31T14:48:18.674434" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-31T14:48:18.669436" elapsed="0.005999"/>
+</if>
+<arg>${ADDRESS_FILE}</arg>
+<doc>Implements the "Remove Existing Address File" keyword.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.667435" elapsed="0.008000"/>
+</kw>
+<kw name="File Should Not Exist" owner="OperatingSystem">
+<msg time="2026-03-31T14:48:18.675941" level="INFO" html="true">File '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;' does not exist.</msg>
+<arg>${ADDRESS_FILE}</arg>
+<doc>Fails if the given path points to an existing file.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.675941" elapsed="0.000000"/>
+</kw>
+<kw name="Remove Existing Address File">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-03-31T14:48:18.677950" level="FAIL">File 'E:\Software Test Automation\address.txt' does not exist.</msg>
+<arg>${filename}</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="FAIL" start="2026-03-31T14:48:18.676949" elapsed="0.001001">File 'E:\Software Test Automation\address.txt' does not exist.</status>
+</kw>
+<msg time="2026-03-31T14:48:18.677950" level="INFO">${status} = False</msg>
+<var>${status}</var>
+<arg>File Should Exist</arg>
+<arg>${filename}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.676949" elapsed="0.001001"/>
+</kw>
+<if>
+<branch type="IF" condition="${status}">
+<kw name="Get File" owner="OperatingSystem">
+<var>${content}</var>
+<arg>${filename}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.677950" elapsed="0.000000"/>
+</kw>
+<kw name="Split To Lines" owner="String">
+<var>${lines}</var>
+<arg>${content}</arg>
+<doc>Splits the given string to lines.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.678950" elapsed="0.000000"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<var>${first_line}</var>
+<arg>${lines}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.678950" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Removing file for person: ${first_line}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.678950" elapsed="0.000000"/>
+</kw>
+<kw name="Remove File" owner="OperatingSystem">
+<arg>${filename}</arg>
+<doc>Removes a file with the given path.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.678950" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-31T14:48:18.677950" elapsed="0.001000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-03-31T14:48:18.679948" level="INFO">File 'address.txt' does not exist, nothing to remove.</msg>
+<arg>File '${filename}' does not exist, nothing to remove.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.678950" elapsed="0.000998"/>
+</kw>
+<status status="PASS" start="2026-03-31T14:48:18.678950" elapsed="0.000998"/>
+</branch>
+<status status="PASS" start="2026-03-31T14:48:18.677950" elapsed="0.001998"/>
+</if>
+<arg>${ADDRESS_FILE}</arg>
+<doc>Implements the "Remove Existing Address File" keyword.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.676949" elapsed="0.002999"/>
+</kw>
+<doc>Removes an existing address file.
+First, it creates a dummy file to ensure the
+'Remove' keyword has something to remove.</doc>
+<tag>Test-1</tag>
+<status status="PASS" start="2026-03-31T14:48:18.664433" elapsed="0.015515"/>
+</test>
+<test id="s1-t2" name="Test Case 2: Create A New Address File" line="25">
+<kw name="Get Random Names">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-03-31T14:48:18.680948" level="INFO">${names_list} = []</msg>
+<var>${names_list}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-03-31T14:48:18.680948" elapsed="0.000000"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="FakerLibrary.Name">
+<msg time="2026-03-31T14:48:18.682946" level="FAIL">No keyword with name 'FakerLibrary.Name' found.</msg>
+<var>${random_name}</var>
+<status status="FAIL" start="2026-03-31T14:48:18.682946" elapsed="0.000000">No keyword with name 'FakerLibrary.Name' found.</status>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names_list}</arg>
+<arg>${random_name}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.682946" elapsed="0.000000"/>
+</kw>
+<var name="${i}">0</var>
+<status status="FAIL" start="2026-03-31T14:48:18.681948" elapsed="0.000998">No keyword with name 'FakerLibrary.Name' found.</status>
+</iter>
+<var>${i}</var>
+<value>${count}</value>
+<status status="FAIL" start="2026-03-31T14:48:18.681948" elapsed="0.001998">No keyword with name 'FakerLibrary.Name' found.</status>
+</for>
+<return>
+<value>${names_list}</value>
+<status status="NOT RUN" start="2026-03-31T14:48:18.683946" elapsed="0.000000"/>
+</return>
+<var>${name_options}</var>
+<arg>5</arg>
+<doc>Implements the "Get Random Names" keyword.</doc>
+<status status="FAIL" start="2026-03-31T14:48:18.680948" elapsed="0.002998">No keyword with name 'FakerLibrary.Name' found.</status>
+</kw>
+<kw name="Get Selection From User" owner="Dialogs">
+<var>${chosen_name}</var>
+<arg>Choose a name</arg>
+<arg>@{name_options}</arg>
+<doc>Pauses execution and asks user to select a value.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.683946" elapsed="0.000000"/>
+</kw>
+<kw name="FakerLibrary.Street Address">
+<var>${street}</var>
+<status status="NOT RUN" start="2026-03-31T14:48:18.683946" elapsed="0.000000"/>
+</kw>
+<kw name="FakerLibrary.Postcode">
+<var>${postcode}</var>
+<status status="NOT RUN" start="2026-03-31T14:48:18.683946" elapsed="0.000000"/>
+</kw>
+<kw name="FakerLibrary.City">
+<var>${city}</var>
+<status status="NOT RUN" start="2026-03-31T14:48:18.683946" elapsed="0.001000"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<var>${city_line}</var>
+<arg>${postcode}</arg>
+<arg>${city}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.684946" elapsed="0.000000"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<var>${file_content}</var>
+<arg>SEPARATOR=\n</arg>
+<arg>${chosen_name}</arg>
+<arg>${street}</arg>
+<arg>${city_line}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.684946" elapsed="0.000000"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${ADDRESS_FILE}</arg>
+<arg>${file_content}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.684946" elapsed="0.000000"/>
+</kw>
+<doc>Creates a new address file based on user input.</doc>
+<tag>Test-2</tag>
+<status status="FAIL" start="2026-03-31T14:48:18.679948" elapsed="0.004998">No keyword with name 'FakerLibrary.Name' found.</status>
+</test>
+<test id="s1-t3" name="Test Case 3: Check Address File Content" line="52">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-03-31T14:48:18.686949" level="INFO" html="true">Getting file '&lt;a href="file://E:\Software Test Automation\address.txt"&gt;E:\Software Test Automation\address.txt&lt;/a&gt;'.</msg>
+<msg time="2026-03-31T14:48:18.686949" level="FAIL">FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Software Test Automation\\address.txt'</msg>
+<var>${content}</var>
+<arg>${ADDRESS_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="FAIL" start="2026-03-31T14:48:18.685947" elapsed="0.001002">FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Software Test Automation\\address.txt'</status>
+</kw>
+<kw name="Get Line Count" owner="String">
+<var>${line_count}</var>
+<arg>${content}</arg>
+<doc>Returns and logs the number of lines in the given string.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.686949" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${line_count}</arg>
+<arg>3</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="NOT RUN" start="2026-03-31T14:48:18.686949" elapsed="0.000000"/>
+</kw>
+<doc>Checks that the address file contains three lines.
+This test relies on "Test Case 2" to run first.</doc>
+<tag>Test-3</tag>
+<status status="FAIL" start="2026-03-31T14:48:18.685947" elapsed="0.001002">FileNotFoundError: [Errno 2] No such file or directory: 'E:\\Software Test Automation\\address.txt'</status>
+</test>
+<status status="FAIL" start="2026-03-31T14:48:18.597902" elapsed="0.090051"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">Test-1</stat>
+<stat pass="0" fail="1" skip="0">Test-2</stat>
+<stat pass="0" fail="1" skip="0">Test-3</stat>
+</tag>
+<suite>
+<stat name="Assignment1" id="s1" pass="1" fail="2" skip="0">Assignment1</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-03-31T14:48:18.663434" level="ERROR">Error in file 'E:\Software Test Automation\Assignment1.robot' on line 7: Importing library 'FakerLibrary' failed: ModuleNotFoundError: No module named 'FakerLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  C:\Users\Predator\AppData\Roaming\JetBrains\PyCharm2023.2\plugins\robotframework-intellij\lib\robotframework_debug_adapter
+  E:\Software Test Automation
+  C:\Users\Predator\AppData\Roaming\JetBrains\PyCharm2023.2\plugins\robotframework-intellij\lib
+  C:\Users\Predator\AppData\Roaming\JetBrains\PyCharm2023.2\plugins\robotframework-intellij\lib\robotframework_ls\vendored
+  C:\Users\Predator\AppData\Local\Programs\Python\Python312\python312.zip
+  C:\Users\Predator\AppData\Local\Programs\Python\Python312\DLLs
+  C:\Users\Predator\AppData\Local\Programs\Python\Python312\Lib
+  C:\Users\Predator\AppData\Local\Programs\Python\Python312
+  C:\Users\Predator\AppData\Local\Programs\Python\Python312\Lib\site-packages</msg>
+</errors>
+</robot>

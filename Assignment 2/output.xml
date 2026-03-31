@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.11.4 on win32)" generated="2025-11-26T11:12:59.373239" rpa="false" schemaversion="5">
+<suite id="s1" name="Atcmd" source="E:\Software Test Automation\Assignment 2\atcmd.robot">
+<test id="s1-t1" name="Only letters" line="25">
+<kw name="Send Text And Verify Output">
+<kw name="Send Text" owner="AtCommandLibrary">
+<arg>${input}</arg>
+<status status="PASS" start="2025-11-26T11:12:59.406241" elapsed="0.001572"/>
+</kw>
+<kw name="Verify Send Echo">
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:12:59.407813" level="INFO">${expected_echo} = AT+SEND="this is a test"</msg>
+<var>${expected_echo}</var>
+<arg>AT+SEND="${input}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:12:59.407813" elapsed="0.000000"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_echo}</arg>
+<status status="PASS" start="2025-11-26T11:12:59.407813" elapsed="0.001001"/>
+</kw>
+<arg>${input}</arg>
+<doc>Did device correctly echo the command</doc>
+<status status="PASS" start="2025-11-26T11:12:59.407813" elapsed="0.001001"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:12:59.408814" level="INFO">${expected_sent_line} = SENT="THIS IS A TEST"</msg>
+<var>${expected_sent_line}</var>
+<arg>SENT="${expected_output}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:12:59.408814" elapsed="0.000000"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_sent_line}</arg>
+<status status="PASS" start="2025-11-26T11:12:59.409814" elapsed="8.799815"/>
+</kw>
+<arg>this is a test</arg>
+<arg>THIS IS A TEST</arg>
+<status status="PASS" start="2025-11-26T11:12:59.405209" elapsed="8.804420"/>
+</kw>
+<status status="PASS" start="2025-11-26T11:12:59.405209" elapsed="8.805159"/>
+</test>
+<test id="s1-t2" name="Letters and numbers" line="26">
+<kw name="Send Text And Verify Output">
+<kw name="Send Text" owner="AtCommandLibrary">
+<arg>${input}</arg>
+<status status="PASS" start="2025-11-26T11:13:08.211374" elapsed="0.000000"/>
+</kw>
+<kw name="Verify Send Echo">
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:13:08.212367" level="INFO">${expected_echo} = AT+SEND="a1 b2 c3"</msg>
+<var>${expected_echo}</var>
+<arg>AT+SEND="${input}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:13:08.212367" elapsed="0.000000"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_echo}</arg>
+<status status="PASS" start="2025-11-26T11:13:08.212367" elapsed="0.001000"/>
+</kw>
+<arg>${input}</arg>
+<doc>Did device correctly echo the command</doc>
+<status status="PASS" start="2025-11-26T11:13:08.211374" elapsed="0.001993"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:13:08.213367" level="INFO">${expected_sent_line} = SENT="A1 B2 C3"</msg>
+<var>${expected_sent_line}</var>
+<arg>SENT="${expected_output}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:13:08.213367" elapsed="0.000000"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_sent_line}</arg>
+<status status="PASS" start="2025-11-26T11:13:08.213367" elapsed="9.599619"/>
+</kw>
+<arg>a1 b2 c3</arg>
+<arg>A1 B2 C3</arg>
+<status status="PASS" start="2025-11-26T11:13:08.211374" elapsed="9.602612"/>
+</kw>
+<status status="PASS" start="2025-11-26T11:13:08.210368" elapsed="9.603618"/>
+</test>
+<test id="s1-t3" name="Multiple spaces" line="27">
+<kw name="Send Text And Verify Output">
+<kw name="Send Text" owner="AtCommandLibrary">
+<arg>${input}</arg>
+<status status="PASS" start="2025-11-26T11:13:17.814986" elapsed="0.000000"/>
+</kw>
+<kw name="Verify Send Echo">
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:13:17.815987" level="INFO">${expected_echo} = AT+SEND="a  b"</msg>
+<var>${expected_echo}</var>
+<arg>AT+SEND="${input}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:13:17.814986" elapsed="0.001001"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_echo}</arg>
+<status status="PASS" start="2025-11-26T11:13:17.815987" elapsed="0.000000"/>
+</kw>
+<arg>${input}</arg>
+<doc>Did device correctly echo the command</doc>
+<status status="PASS" start="2025-11-26T11:13:17.814986" elapsed="0.001001"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:13:17.815987" level="INFO">${expected_sent_line} = SENT="A  B"</msg>
+<var>${expected_sent_line}</var>
+<arg>SENT="${expected_output}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:13:17.815987" elapsed="0.000000"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_sent_line}</arg>
+<status status="PASS" start="2025-11-26T11:13:17.815987" elapsed="2.800046"/>
+</kw>
+<arg>a${SPACE}${SPACE}b</arg>
+<arg>A${SPACE}${SPACE}B</arg>
+<status status="PASS" start="2025-11-26T11:13:17.814986" elapsed="2.801047"/>
+</kw>
+<status status="PASS" start="2025-11-26T11:13:17.813986" elapsed="2.803051"/>
+</test>
+<test id="s1-t4" name="Punctuation to X" line="28">
+<kw name="Send Text And Verify Output">
+<kw name="Send Text" owner="AtCommandLibrary">
+<arg>${input}</arg>
+<status status="PASS" start="2025-11-26T11:13:20.618000" elapsed="0.000000"/>
+</kw>
+<kw name="Verify Send Echo">
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:13:20.619035" level="INFO">${expected_echo} = AT+SEND="hello, world!"</msg>
+<var>${expected_echo}</var>
+<arg>AT+SEND="${input}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:13:20.619035" elapsed="0.000000"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_echo}</arg>
+<status status="PASS" start="2025-11-26T11:13:20.619035" elapsed="0.000999"/>
+</kw>
+<arg>${input}</arg>
+<doc>Did device correctly echo the command</doc>
+<status status="PASS" start="2025-11-26T11:13:20.619035" elapsed="0.000999"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:13:20.620034" level="INFO">${expected_sent_line} = SENT="HELLOX WORLDX"</msg>
+<var>${expected_sent_line}</var>
+<arg>SENT="${expected_output}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:13:20.620034" elapsed="0.000000"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_sent_line}</arg>
+<status status="PASS" start="2025-11-26T11:13:20.620034" elapsed="14.200748"/>
+</kw>
+<arg>hello, world!</arg>
+<arg>HELLOX WORLDX</arg>
+<status status="PASS" start="2025-11-26T11:13:20.618000" elapsed="14.202782"/>
+</kw>
+<status status="PASS" start="2025-11-26T11:13:20.618000" elapsed="14.202782"/>
+</test>
+<test id="s1-t5" name="Mixed symbols" line="29">
+<kw name="Send Text And Verify Output">
+<kw name="Send Text" owner="AtCommandLibrary">
+<arg>${input}</arg>
+<status status="PASS" start="2025-11-26T11:13:34.822777" elapsed="0.000000"/>
+</kw>
+<kw name="Verify Send Echo">
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:13:34.822777" level="INFO">${expected_echo} = AT+SEND="ping@123 Zz"</msg>
+<var>${expected_echo}</var>
+<arg>AT+SEND="${input}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:13:34.822777" elapsed="0.000000"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_echo}</arg>
+<status status="PASS" start="2025-11-26T11:13:34.822777" elapsed="0.001000"/>
+</kw>
+<arg>${input}</arg>
+<doc>Did device correctly echo the command</doc>
+<status status="PASS" start="2025-11-26T11:13:34.822777" elapsed="0.001000"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-11-26T11:13:34.824777" level="INFO">${expected_sent_line} = SENT="PINGX123 ZZ"</msg>
+<var>${expected_sent_line}</var>
+<arg>SENT="${expected_output}"</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-11-26T11:13:34.823777" elapsed="0.001000"/>
+</kw>
+<kw name="Response Should Be" owner="AtCommandLibrary">
+<arg>${expected_sent_line}</arg>
+<status status="PASS" start="2025-11-26T11:13:34.824777" elapsed="13.999877"/>
+</kw>
+<arg>ping@123 Zz</arg>
+<arg>PINGX123 ZZ</arg>
+<status status="PASS" start="2025-11-26T11:13:34.821780" elapsed="14.002874"/>
+</kw>
+<status status="PASS" start="2025-11-26T11:13:34.821780" elapsed="14.002874"/>
+</test>
+<doc>Example of morse transmitter test
+
+Change this example to use data driven style
+Test with different texts and speeds</doc>
+<status status="PASS" start="2025-11-26T11:12:59.374222" elapsed="49.451419"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Atcmd" id="s1" pass="5" fail="0" skip="0">Atcmd</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
